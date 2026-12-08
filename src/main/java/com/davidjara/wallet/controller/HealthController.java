@@ -7,11 +7,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
-@RestController          // "esta clase atiende peticiones HTTP y responde JSON"
-@RequestMapping("/api")  // todas sus rutas empiezan con /api
+@RestController
+@RequestMapping("/api")
 public class HealthController {
 
-    @GetMapping("/ping") // cuando llegue un GET a /api/ping...
+    @GetMapping("/ping")
     public Map<String, String> ping() {
         return Map.of("status", "ok", "app", "wallet");  // ...responde esto
     }
