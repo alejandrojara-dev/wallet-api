@@ -1,6 +1,7 @@
 package com.davidjara.wallet.controller;
 
 import com.davidjara.wallet.dto.CreateAccountRequest;
+import com.davidjara.wallet.exception.AccountNotFoundException;
 import com.davidjara.wallet.model.Account;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -37,6 +38,6 @@ public class AccountController {
                 return account;
             }
         }
-        return null;
+        throw new AccountNotFoundException(id);
     }
 }
