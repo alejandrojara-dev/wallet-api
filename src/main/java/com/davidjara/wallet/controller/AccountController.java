@@ -3,6 +3,7 @@ package com.davidjara.wallet.controller;
 import com.davidjara.wallet.dto.CreateAccountRequest;
 import com.davidjara.wallet.exception.AccountNotFoundException;
 import com.davidjara.wallet.model.Account;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,7 +24,7 @@ public class AccountController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Account create(@RequestBody CreateAccountRequest request){
+    public Account create(@RequestBody @Valid CreateAccountRequest request){
         Account account = new Account(nextId, request.owner(), request.balance());
         nextId++;
         accounts.add(account);
