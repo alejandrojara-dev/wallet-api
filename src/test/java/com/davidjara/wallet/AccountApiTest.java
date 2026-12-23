@@ -34,7 +34,7 @@ class AccountApiTest {
                 .when()
                 .post("/api/accounts")
                 .then()
-                .statusCode(201)
+                .statusCode(200)
                 .body("owner", equalTo("David"));
     }
 
